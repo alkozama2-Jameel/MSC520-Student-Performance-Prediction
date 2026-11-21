@@ -1,0 +1,14 @@
+{
+  "source": "student-mat.csv",
+  "sha256": "25463499a25a1721e2634a91b04cfddecbf8213a9776212c0bb576c0ebc9b5af",
+  "seed": 42,
+  "python": "3.12.14",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "pandas": "2.2.3",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "matplotlib": "3.10.8",
+  "development_size": 316,
+  "test_size": 79,
+  "test_failures": 26
+}
