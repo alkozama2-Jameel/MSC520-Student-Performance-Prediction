@@ -3,7 +3,7 @@
 **MSC 520 – Artificial Intelligence, Fall 2026 · Fahad Bin Sultan University**
 Student: Jameel Salem Hamed Albalawi (202614010) · Instructor: Dr. Mohammad A. Mezher
 
-> Version 2.0.0 (branch `development-v2`). Release v1.0.0 (21 Nov 2026, Mathematics-only study) is preserved in Git history and in `archive/v1.0.0/`; see [CHANGELOG.md](CHANGELOG.md) and [docs/v1_audit.md](docs/v1_audit.md).
+> Repository: https://github.com/alkozama2-Jameel/MSC520-Student-Performance-Prediction · Version 2.0.0 (branch `development-v2`). Release v1.0.0 (21 Nov 2026, Mathematics-only study) is preserved in Git history and in `archive/v1.0.0/`; see [CHANGELOG.md](CHANGELOG.md) and [docs/v1_audit.md](docs/v1_audit.md).
 
 ## Overview and problem statement
 

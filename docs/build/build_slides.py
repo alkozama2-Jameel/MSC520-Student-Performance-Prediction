@@ -388,7 +388,7 @@ bullets(s, 7.3, 1.5, 5.4, 5.0, [
     "Engagement data collected during the term",
     "Cost-sensitive thresholds and calibration",
     "Nested CV and a powered fairness audit",
-    ("Code: ", "github.com/alkozama2-Jameel/MSC520-Math-Failure-Prediction"),
+    ("Code: ", "github.com/alkozama2-Jameel/MSC520-Student-Performance-Prediction"),
 ], size=16, color=WHITE)
 footer(s, 10)
 for shp in s.shapes:

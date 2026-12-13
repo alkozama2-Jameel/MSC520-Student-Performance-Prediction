@@ -24,4 +24,5 @@ All notable changes to this project. Dates are real commit dates.
 - All v1.0.0 files to `archive/v1.0.0/` (history and tag `v1.0.0` untouched). See `docs/v1_audit.md`.
 
 ## [1.0.0] – 2026-11-21
+- Originally published in the repository `MSC520-Math-Failure-Prediction`; the commit and tag were carried over unchanged (same SHA) to `MSC520-Student-Performance-Prediction`.
 - Initial Mathematics-only comparison of Random Forest and MLP on 4–5 selected attributes (commit `5d337fc`).

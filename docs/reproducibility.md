@@ -18,7 +18,7 @@ Minimum hardware: any 64-bit machine with 2 CPU cores and 2 GB RAM (runtime scal
 ## Steps
 
 ```bash
-git clone https://github.com/alkozama2-Jameel/MSC520-Math-Failure-Prediction.git && cd MSC520-Math-Failure-Prediction && git checkout development-v2
+git clone https://github.com/alkozama2-Jameel/MSC520-Student-Performance-Prediction.git && cd MSC520-Student-Performance-Prediction && git checkout development-v2
 
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt

@@ -20,7 +20,7 @@ Source of requirements: *MSC_520_AI_Individual_Project_Fall_2026-2.pdf* (section
 | R12 | Suitable metrics, error analysis, uncertainty (§3) | Bootstrap CIs, paired bootstrap, 10-seed study; `error_analysis_*.csv` | Report §8–10 | PASS |
 | R13 | Reproducibility protocol: dependencies, seeds, commands, provenance, hardware (§3) | `docs/reproducibility.md`, `requirements.txt`, `environment.json` | Clean-environment re-run by student | PARTIAL (student re-run PENDING) |
 | R14 | Bias, privacy, licensing, misuse, limitations (§3) | Report §11–12; fairness CSVs | — | PASS |
-| R15 | Individual repo accessible to instructor by deadline (§4) | Repo is public (checked 13 Dec) | Instructor access after merge/tag | PENDING |
+| R15 | Individual repo accessible to instructor by deadline (§4) | github.com/alkozama2-Jameel/MSC520-Student-Performance-Prediction, public (checked 13 Dec) | Instructor access after merge/tag | PENDING |
 | R16 | README: overview, problem, setup, run, main results (§4) | `README.md` | — | PASS |
 | R17 | src/ and/or notebooks/, commented (§4) | `src/` (12 modules), executed notebook | — | PASS |
 | R18 | requirements.txt with versions (§4) | Pinned versions | — | PASS |

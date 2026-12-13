@@ -195,7 +195,7 @@ para("Individual Technical Report", align=WD_ALIGN_PARAGRAPH.CENTER, size=12)
 doc.add_paragraph()
 for line in ("Student: Jameel Salem Hamed Albalawi", "Student ID: 202614010",
              "Instructor: Dr. Mohammad A. Mezher", "Submission date: December 2026",
-             "Repository: github.com/alkozama2-Jameel/MSC520-Math-Failure-Prediction (branch development-v2 / tag v2.0.0)"):
+             "Repository: github.com/alkozama2-Jameel/MSC520-Student-Performance-Prediction (branch development-v2 / tag v2.0.0)"):
     para(line, align=WD_ALIGN_PARAGRAPH.CENTER, size=11)
 doc.add_paragraph()
 para("Declaration: This is individual work. Generative-AI assistance was used and is disclosed in "
