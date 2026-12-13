@@ -320,7 +320,7 @@ para(
 figure("class_distribution.png", "Target class distribution by subject (Pass: G3 ≥ 10; Fail: G3 < 10).", 11)
 para(
     f"Overlap. The files share no student identifier. Matching on the 13 demographic attributes used by the data "
-    f"authors' merge script yields {ov['matched_pairs']} matched pairs, consistent with the 382 shared students stated by UCI. "
+    f"authors' merge script yields {ov['matched_pairs']} matched pairs, consistent with the note in the dataset documentation (student.txt) that 382 students belong to both files. "
     f"The pass/fail outcome agrees for only {ov['matched_fail_agreement']:.0%} of matched pairs, so the two outcomes "
     "are related but distinct. The files are never merged; the Mathematics run is a replication on a different outcome "
     "for largely the same students, not an independent external validation.")

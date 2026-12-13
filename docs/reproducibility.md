@@ -29,6 +29,46 @@ python -m src.main                                      # full experiments
 
 Download the two CSV files into `data/raw/` first (they are not in Git; see `data/README.md`). They are verified by SHA-256 at load time.
 
+## Windows (PowerShell), step by step
+
+```powershell
+# 1. Get the code (Git for Windows and Python 3.11–3.13 from python.org must be installed)
+git clone https://github.com/alkozama2-Jameel/MSC520-Student-Performance-Prediction.git
+cd MSC520-Student-Performance-Prediction
+git checkout development-v2
+
+# 2. Virtual environment and dependencies
+py -3.13 -m venv .venv            # or: python -m venv .venv
+.\.venv\Scripts\Activate.ps1     # if blocked: Set-ExecutionPolicy -Scope Process Bypass
+python -m pip install -r requirements.txt
+
+# 3. Data: download https://archive.ics.uci.edu/dataset/320/student+performance (Download button),
+#    unzip it, unzip the inner student.zip, then copy the two CSVs:
+New-Item -ItemType Directory -Force data\raw | Out-Null
+Copy-Item <path-to-unzipped>\student-por.csv, <path-to-unzipped>\student-mat.csv data\raw\
+
+# 4. Verify checksums (must match exactly)
+Get-FileHash data\raw\student-por.csv -Algorithm SHA256   # A7594A11D7771C0EFE1A740824E0E833DA9C4CAD07C39A9766A874575563FB3F
+Get-FileHash data\raw\student-mat.csv -Algorithm SHA256   # E47F9EE225E1EE6E69B7564E6DAC7123E80B8486677FE111F351964CEF5DEC80
+
+# 5. Tests (expect: 11 passed)
+python -m pytest -v
+
+# 6. Experiments (~25 min on 4 cores; add --quick for a 2-3 min smoke test)
+python -m src.main
+
+# 7. Compare with the committed results (metrics except timings must be identical)
+git diff --stat -- results/metrics
+```
+
+If Git changed line endings of the CSVs (it does not touch them because they are not in Git) or Excel re-saved them, the checksum will differ: always copy the files straight from the UCI archive and never open-and-save them in Excel.
+
+Linux/macOS checksum command: `sha256sum data/raw/student-por.csv data/raw/student-mat.csv` (macOS: `shasum -a 256 ...`).
+
+## Verification already performed
+
+On 13 Dec 2026 a fresh clone of `development-v2` was run end to end in a separate directory (`python -m pytest`, then `python -m src.main`). All four test-metric tables (`test_metrics_{por,mat}_{A_early,B_later}.csv`) were identical to the committed ones in every column except the wall-clock timing columns.
+
 ## Seeds and determinism
 
 - Global seed `random_seed = 42` (config) is used for the train/test split, `StratifiedKFold` shuffling, `RandomizedSearchCV` sampling, every model's `random_state`, bootstrap resampling and permutation importance.

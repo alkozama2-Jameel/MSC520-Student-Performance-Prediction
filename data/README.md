@@ -26,6 +26,8 @@ The pipeline reads `data/raw/student-por.csv` and `data/raw/student-mat.csv`. **
 
 ## Re-downloading from the official source
 
+> The download URL below follows the UCI site's pattern but could not be tested from the AI environment; if it fails, use the *Download* button on https://archive.ics.uci.edu/dataset/320/student+performance. Windows steps: `docs/reproducibility.md`.
+
 ```bash
 # from the repository root (Linux/macOS; on Windows use a browser + 7-Zip/Explorer)
 mkdir -p data/download && cd data/download
@@ -73,7 +75,7 @@ cp student-por.csv student-mat.csv ../raw/
 - Portuguese: 100/649 fail (15.4 %); 15 students have G3 = 0.
 - Mathematics: 130/395 fail (32.9 %); 38 students have G3 = 0.
 - G3 = 0 most likely denotes students who did not sit the final assessment (the documentation does not say); they are kept because removing them would hide exactly the students an early-warning system must find.
-- **Overlap between files:** there is no student ID. Using the 13-attribute key from the authors' own merge script, 382 record pairs match (≈370 Mathematics rows, ≈374 Portuguese rows), consistent with the "382 students belong to both datasets" note on the UCI page. The two files are therefore *not* independent samples, so the Mathematics experiment is a *replication on a different outcome for largely the same students*, not an external validation. The files are never merged.
+- **Overlap between files:** there is no student ID. Using the 13-attribute key from the authors' own merge script, 382 record pairs match (≈370 Mathematics rows, ≈374 Portuguese rows), consistent with the note in `student.txt` (distributed with the data) that "there are several (382) students that belong to both datasets". The two files are therefore *not* independent samples, so the Mathematics experiment is a *replication on a different outcome for largely the same students*, not an external validation. The files are never merged.
 
 ## Privacy and sensitive attributes
 

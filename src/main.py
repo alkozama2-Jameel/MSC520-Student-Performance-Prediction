@@ -45,7 +45,7 @@ def setup_logging(tag: str) -> None:
     LOGS.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
-                        handlers=[logging.FileHandler(LOGS / f"run_{tag}_{stamp}.log"),
+                        handlers=[logging.FileHandler(LOGS / f"run_{tag}_{stamp}.log", encoding="utf-8"),
                                   logging.StreamHandler()])
 
 
