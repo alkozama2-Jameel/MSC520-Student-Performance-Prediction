@@ -1,0 +1,171 @@
+2026-12-13 20:25:47,795 INFO Environment: {'utc_time': '2026-12-13T20:25:47+00:00', 'python': '3.13.18', 'platform': 'Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39', 'processor': 'x86_64', 'cpu_count': 4, 'numpy': '2.5.3', 'pandas': '3.0.5', 'scikit-learn': '1.10.0', 'scipy': '1.18.1', 'matplotlib': '3.11.2', 'mode': 'full'}
+2026-12-13 20:25:47,824 INFO Data profile: {'por': {'n_rows': 649, 'n_columns_raw': 34, 'n_missing': 0, 'n_duplicate_rows': 0, 'fail_count': 100, 'fail_rate': 0.15408320493066255, 'g3_zero_count': 15}, 'mat': {'n_rows': 395, 'n_columns_raw': 34, 'n_missing': 0, 'n_duplicate_rows': 0, 'fail_count': 130, 'fail_rate': 0.3291139240506329, 'g3_zero_count': 38}, 'overlap_por_mat': {'merge_key': ['school', 'sex', 'age', 'address', 'famsize', 'Pstatus', 'Medu', 'Fedu', 'Mjob', 'Fjob', 'reason', 'nursery', 'internet'], 'matched_pairs': 382, 'por_rows_with_key_duplicates': 12, 'mat_rows_with_key_duplicates': 4, 'mat_rows_matched': 370, 'por_rows_matched': 374, 'matched_fail_agreement': 0.7041884816753927}}
+2026-12-13 20:25:48,171 INFO [por_A_early] features=30 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:26:04,267 INFO [por_A_early] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:26:20,412 INFO [por_A_early] Dummy (stratified)     CV F1=0.110±0.034 | test F1=0.051 rec=0.050 prec=0.053 BA=0.443 AUC=0.443 | {}
+2026-12-13 20:26:36,744 INFO [por_A_early] Rule baseline          CV F1=0.514±0.149 | test F1=0.389 rec=0.350 prec=0.438 BA=0.634 AUC=0.634 | {}
+2026-12-13 20:26:55,046 INFO [por_A_early] Logistic Regression    CV F1=0.474±0.074 | test F1=0.431 rec=0.550 prec=0.355 BA=0.684 AUC=0.754 | {'alpha': np.float64(145.2824663751601), 'class_weight': 'balanced'}
+2026-12-13 20:27:29,120 INFO [por_A_early] Random Forest          CV F1=0.542±0.067 | test F1=0.417 rec=0.500 prec=0.357 BA=0.668 AUC=0.795 | {'class_weight': 'balanced', 'max_depth': 16, 'max_features': 0.5, 'min_samples_leaf': 8, 'min_samples_split': 15, 'n_estimators': 300}
+2026-12-13 20:27:53,605 INFO [por_A_early] Neural Network (MLP)   CV F1=0.459±0.098 | test F1=0.435 rec=0.500 prec=0.385 BA=0.677 AUC=0.716 | {'activation': 'tanh', 'alpha': np.float64(0.00028888383623653144), 'batch_size': 64, 'class_weight': 'balanced', 'hidden_layer_sizes': (32, 16), 'learning_rate_init': np.float64(0.0037183641805732083)}
+2026-12-13 20:30:58,316 INFO [por_B_later] features=32 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:31:14,817 INFO [por_B_later] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:31:31,720 INFO [por_B_later] Dummy (stratified)     CV F1=0.110±0.034 | test F1=0.051 rec=0.050 prec=0.053 BA=0.443 AUC=0.443 | {}
+2026-12-13 20:31:47,768 INFO [por_B_later] Rule baseline          CV F1=0.730±0.097 | test F1=0.735 rec=0.900 prec=0.621 BA=0.900 AUC=0.900 | {}
+2026-12-13 20:32:05,059 INFO [por_B_later] Logistic Regression    CV F1=0.737±0.116 | test F1=0.692 rec=0.900 prec=0.562 BA=0.886 AUC=0.937 | {'alpha': np.float64(12.35748371091216), 'class_weight': 'balanced'}
+2026-12-13 20:32:40,110 INFO [por_B_later] Random Forest          CV F1=0.799±0.103 | test F1=0.694 rec=0.850 prec=0.586 BA=0.870 AUC=0.950 | {'class_weight': 'balanced', 'max_depth': 12, 'max_features': 0.5, 'min_samples_leaf': 1, 'min_samples_split': 2, 'n_estimators': 300}
+2026-12-13 20:33:03,245 INFO [por_B_later] Neural Network (MLP)   CV F1=0.699±0.081 | test F1=0.773 rec=0.850 prec=0.708 BA=0.893 AUC=0.952 | {'activation': 'tanh', 'alpha': np.float64(1.808813356570825e-05), 'batch_size': 16, 'class_weight': 'balanced', 'hidden_layer_sizes': (8,), 'learning_rate_init': np.float64(0.001856533069072916)}
+2026-12-13 20:36:07,579 INFO [mat_A_early] features=30 train=316 (fail=104) test=79 (fail=26)
+2026-12-13 20:36:23,760 INFO [mat_A_early] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:36:39,881 INFO [mat_A_early] Dummy (stratified)     CV F1=0.319±0.099 | test F1=0.275 rec=0.269 prec=0.280 BA=0.465 AUC=0.465 | {}
+2026-12-13 20:36:55,953 INFO [mat_A_early] Rule baseline          CV F1=0.474±0.146 | test F1=0.512 rec=0.423 prec=0.647 BA=0.655 AUC=0.655 | {}
+2026-12-13 20:37:13,028 INFO [mat_A_early] Logistic Regression    CV F1=0.482±0.041 | test F1=0.596 rec=0.654 prec=0.548 BA=0.695 AUC=0.724 | {'alpha': np.float64(0.0826368871415801), 'class_weight': 'balanced'}
+2026-12-13 20:37:47,056 INFO [mat_A_early] Random Forest          CV F1=0.477±0.080 | test F1=0.588 rec=0.577 prec=0.600 BA=0.694 AUC=0.768 | {'class_weight': 'balanced', 'max_depth': 12, 'max_features': 0.5, 'min_samples_leaf': 10, 'min_samples_split': 14, 'n_estimators': 100}
+2026-12-13 20:38:07,681 INFO [mat_A_early] Neural Network (MLP)   CV F1=0.502±0.029 | test F1=0.586 rec=0.654 prec=0.531 BA=0.685 AUC=0.722 | {'activation': 'relu', 'alpha': np.float64(0.004019493217124639), 'batch_size': 32, 'class_weight': 'balanced', 'hidden_layer_sizes': (16, 8), 'learning_rate_init': np.float64(0.0005989003672254305)}
+2026-12-13 20:41:00,286 INFO [mat_B_later] features=32 train=316 (fail=104) test=79 (fail=26)
+2026-12-13 20:41:16,472 INFO [mat_B_later] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:41:33,063 INFO [mat_B_later] Dummy (stratified)     CV F1=0.319±0.099 | test F1=0.275 rec=0.269 prec=0.280 BA=0.465 AUC=0.465 | {}
+2026-12-13 20:41:48,792 INFO [mat_B_later] Rule baseline          CV F1=0.892±0.033 | test F1=0.852 rec=0.885 prec=0.821 BA=0.895 AUC=0.895 | {}
+2026-12-13 20:42:05,779 INFO [mat_B_later] Logistic Regression    CV F1=0.878±0.034 | test F1=0.808 rec=0.808 prec=0.808 BA=0.857 AUC=0.959 | {'alpha': np.float64(0.0826368871415801), 'class_weight': 'balanced'}
+2026-12-13 20:42:38,530 INFO [mat_B_later] Random Forest          CV F1=0.892±0.033 | test F1=0.852 rec=0.885 prec=0.821 BA=0.895 AUC=0.965 | {'class_weight': 'balanced', 'max_depth': 4, 'max_features': 0.5, 'min_samples_leaf': 5, 'min_samples_split': 2, 'n_estimators': 500}
+2026-12-13 20:43:00,140 INFO [mat_B_later] Neural Network (MLP)   CV F1=0.875±0.034 | test F1=0.814 rec=0.923 prec=0.727 BA=0.877 AUC=0.975 | {'activation': 'tanh', 'alpha': np.float64(0.17561803816666705), 'batch_size': 16, 'class_weight': 'balanced', 'hidden_layer_sizes': (64, 32), 'learning_rate_init': np.float64(0.0034828467065268847)}
+2026-12-13 20:46:11,512 INFO [por_A_early] features=30 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:46:11,728 INFO [por_A_early] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:46:11,941 INFO [por_A_early] Dummy (stratified)     CV F1=0.107±0.068 | test F1=0.256 rec=0.250 prec=0.263 BA=0.561 AUC=0.561 | {}
+2026-12-13 20:46:11,973 INFO [por_A_early] Rule baseline          CV F1=0.497±0.067 | test F1=0.462 rec=0.450 prec=0.474 BA=0.680 AUC=0.680 | {}
+2026-12-13 20:46:12,546 INFO [por_A_early] Logistic Regression    CV F1=0.447±0.056 | test F1=0.517 rec=0.750 prec=0.395 BA=0.770 AUC=0.834 | {'alpha': np.float64(1.1487671076244836), 'class_weight': 'balanced'}
+2026-12-13 20:46:17,639 INFO [por_A_early] Random Forest          CV F1=0.550±0.064 | test F1=0.474 rec=0.450 prec=0.500 BA=0.684 AUC=0.849 | {'class_weight': 'balanced_subsample', 'max_depth': 12, 'max_features': 0.3, 'min_samples_leaf': 6, 'min_samples_split': 4, 'n_estimators': 300}
+2026-12-13 20:46:19,630 INFO [por_A_early] Neural Network (MLP)   CV F1=0.421±0.062 | test F1=0.360 rec=0.450 prec=0.300 BA=0.630 AUC=0.760 | {'activation': 'tanh', 'alpha': np.float64(0.00023462200143741684), 'batch_size': 32, 'class_weight': 'balanced', 'hidden_layer_sizes': (16,), 'learning_rate_init': np.float64(0.0003960524533094256)}
+2026-12-13 20:46:19,634 INFO [por_A_early] features=30 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:46:19,852 INFO [por_A_early] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:46:20,054 INFO [por_A_early] Dummy (stratified)     CV F1=0.157±0.095 | test F1=0.111 rec=0.100 prec=0.125 BA=0.486 AUC=0.486 | {}
+2026-12-13 20:46:20,085 INFO [por_A_early] Rule baseline          CV F1=0.456±0.033 | test F1=0.605 rec=0.650 prec=0.565 BA=0.780 AUC=0.780 | {}
+2026-12-13 20:46:20,697 INFO [por_A_early] Logistic Regression    CV F1=0.512±0.047 | test F1=0.448 rec=0.750 prec=0.319 BA=0.730 AUC=0.827 | {'alpha': np.float64(3.8193823648927823), 'class_weight': 'balanced'}
+2026-12-13 20:46:25,680 INFO [por_A_early] Random Forest          CV F1=0.512±0.060 | test F1=0.537 rec=0.900 prec=0.383 BA=0.818 AUC=0.856 | {'class_weight': 'balanced', 'max_depth': 16, 'max_features': 'sqrt', 'min_samples_leaf': 5, 'min_samples_split': 20, 'n_estimators': 500}
+2026-12-13 20:46:27,752 INFO [por_A_early] Neural Network (MLP)   CV F1=0.488±0.043 | test F1=0.483 rec=0.700 prec=0.368 BA=0.741 AUC=0.802 | {'activation': 'relu', 'alpha': np.float64(0.010307597563017731), 'batch_size': 16, 'class_weight': 'balanced', 'hidden_layer_sizes': (32,), 'learning_rate_init': np.float64(0.0012131752577548892)}
+2026-12-13 20:46:27,757 INFO [por_A_early] features=30 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:46:27,982 INFO [por_A_early] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:46:28,200 INFO [por_A_early] Dummy (stratified)     CV F1=0.074±0.066 | test F1=0.171 rec=0.150 prec=0.200 BA=0.520 AUC=0.520 | {}
+2026-12-13 20:46:28,235 INFO [por_A_early] Rule baseline          CV F1=0.484±0.060 | test F1=0.513 rec=0.500 prec=0.526 BA=0.709 AUC=0.709 | {}
+2026-12-13 20:46:28,845 INFO [por_A_early] Logistic Regression    CV F1=0.525±0.055 | test F1=0.456 rec=0.650 prec=0.351 BA=0.716 AUC=0.808 | {'alpha': np.float64(45.050678847646225), 'class_weight': 'balanced'}
+2026-12-13 20:46:33,646 INFO [por_A_early] Random Forest          CV F1=0.517±0.057 | test F1=0.526 rec=0.750 prec=0.405 BA=0.775 AUC=0.879 | {'class_weight': 'balanced', 'max_depth': 12, 'max_features': 'sqrt', 'min_samples_leaf': 7, 'min_samples_split': 5, 'n_estimators': 500}
+2026-12-13 20:46:35,867 INFO [por_A_early] Neural Network (MLP)   CV F1=0.462±0.086 | test F1=0.392 rec=0.500 prec=0.323 BA=0.655 AUC=0.792 | {'activation': 'tanh', 'alpha': np.float64(5.4461583145034084e-05), 'batch_size': 16, 'class_weight': 'balanced', 'hidden_layer_sizes': (64, 32), 'learning_rate_init': np.float64(0.00013857520406425572)}
+2026-12-13 20:46:35,871 INFO [por_A_early] features=30 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:46:36,085 INFO [por_A_early] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:46:36,296 INFO [por_A_early] Dummy (stratified)     CV F1=0.138±0.044 | test F1=0.146 rec=0.150 prec=0.143 BA=0.493 AUC=0.493 | {}
+2026-12-13 20:46:36,329 INFO [por_A_early] Rule baseline          CV F1=0.494±0.050 | test F1=0.457 rec=0.400 prec=0.533 BA=0.668 AUC=0.668 | {}
+2026-12-13 20:46:36,901 INFO [por_A_early] Logistic Regression    CV F1=0.494±0.064 | test F1=0.417 rec=0.500 prec=0.357 BA=0.668 AUC=0.799 | {'alpha': np.float64(24.418678249665547), 'class_weight': 'balanced'}
+2026-12-13 20:46:41,547 INFO [por_A_early] Random Forest          CV F1=0.524±0.053 | test F1=0.468 rec=0.550 prec=0.407 BA=0.702 AUC=0.828 | {'class_weight': 'balanced', 'max_depth': 8, 'max_features': 0.5, 'min_samples_leaf': 10, 'min_samples_split': 8, 'n_estimators': 200}
+2026-12-13 20:46:43,560 INFO [por_A_early] Neural Network (MLP)   CV F1=0.470±0.059 | test F1=0.340 rec=0.450 prec=0.273 BA=0.616 AUC=0.716 | {'activation': 'relu', 'alpha': np.float64(1.3535062874577557e-05), 'batch_size': 64, 'class_weight': 'balanced', 'hidden_layer_sizes': (64, 32), 'learning_rate_init': np.float64(0.005876930847591355)}
+2026-12-13 20:46:43,563 INFO [por_A_early] features=30 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:46:43,761 INFO [por_A_early] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:46:43,957 INFO [por_A_early] Dummy (stratified)     CV F1=0.124±0.052 | test F1=0.162 rec=0.150 prec=0.176 BA=0.511 AUC=0.511 | {}
+2026-12-13 20:46:43,987 INFO [por_A_early] Rule baseline          CV F1=0.484±0.092 | test F1=0.513 rec=0.500 prec=0.526 BA=0.709 AUC=0.709 | {}
+2026-12-13 20:46:44,524 INFO [por_A_early] Logistic Regression    CV F1=0.498±0.084 | test F1=0.500 rec=0.650 prec=0.406 BA=0.739 AUC=0.850 | {'alpha': np.float64(18.075927444218134), 'class_weight': 'balanced'}
+2026-12-13 20:46:49,909 INFO [por_A_early] Random Forest          CV F1=0.538±0.054 | test F1=0.542 rec=0.800 prec=0.410 BA=0.795 AUC=0.853 | {'class_weight': 'balanced', 'max_depth': 6, 'max_features': 'sqrt', 'min_samples_leaf': 7, 'min_samples_split': 8, 'n_estimators': 500}
+2026-12-13 20:46:51,840 INFO [por_A_early] Neural Network (MLP)   CV F1=0.471±0.064 | test F1=0.464 rec=0.650 prec=0.361 BA=0.720 AUC=0.757 | {'activation': 'relu', 'alpha': np.float64(2.9215617606737515e-05), 'batch_size': 32, 'class_weight': 'balanced', 'hidden_layer_sizes': (16, 8), 'learning_rate_init': np.float64(0.0009368088194958444)}
+2026-12-13 20:46:51,844 INFO [por_A_early] features=30 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:46:52,044 INFO [por_A_early] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:46:52,242 INFO [por_A_early] Dummy (stratified)     CV F1=0.112±0.064 | test F1=0.121 rec=0.100 prec=0.154 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:46:52,273 INFO [por_A_early] Rule baseline          CV F1=0.480±0.124 | test F1=0.541 rec=0.500 prec=0.588 BA=0.718 AUC=0.718 | {}
+2026-12-13 20:46:52,844 INFO [por_A_early] Logistic Regression    CV F1=0.433±0.052 | test F1=0.549 rec=0.700 prec=0.452 BA=0.773 AUC=0.885 | {'alpha': np.float64(47.00012403742893), 'class_weight': 'balanced'}
+2026-12-13 20:46:57,354 INFO [por_A_early] Random Forest          CV F1=0.475±0.032 | test F1=0.510 rec=0.650 prec=0.419 BA=0.743 AUC=0.902 | {'class_weight': 'balanced_subsample', 'max_depth': 4, 'max_features': 'log2', 'min_samples_leaf': 10, 'min_samples_split': 12, 'n_estimators': 300}
+2026-12-13 20:46:59,314 INFO [por_A_early] Neural Network (MLP)   CV F1=0.444±0.084 | test F1=0.517 rec=0.750 prec=0.395 BA=0.770 AUC=0.849 | {'activation': 'tanh', 'alpha': np.float64(0.3069517966390857), 'batch_size': 64, 'class_weight': 'balanced', 'hidden_layer_sizes': (32,), 'learning_rate_init': np.float64(0.0003348067888885288)}
+2026-12-13 20:46:59,318 INFO [por_A_early] features=30 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:46:59,527 INFO [por_A_early] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:46:59,737 INFO [por_A_early] Dummy (stratified)     CV F1=0.106±0.086 | test F1=0.195 rec=0.200 prec=0.190 BA=0.523 AUC=0.523 | {}
+2026-12-13 20:46:59,769 INFO [por_A_early] Rule baseline          CV F1=0.470±0.062 | test F1=0.553 rec=0.650 prec=0.481 BA=0.761 AUC=0.761 | {}
+2026-12-13 20:47:00,313 INFO [por_A_early] Logistic Regression    CV F1=0.531±0.034 | test F1=0.406 rec=0.650 prec=0.295 BA=0.684 AUC=0.749 | {'alpha': np.float64(49.93655697810878), 'class_weight': 'balanced'}
+2026-12-13 20:47:05,775 INFO [por_A_early] Random Forest          CV F1=0.558±0.052 | test F1=0.438 rec=0.700 prec=0.318 BA=0.714 AUC=0.800 | {'class_weight': 'balanced', 'max_depth': 4, 'max_features': 0.5, 'min_samples_leaf': 1, 'min_samples_split': 15, 'n_estimators': 300}
+2026-12-13 20:47:07,739 INFO [por_A_early] Neural Network (MLP)   CV F1=0.500±0.072 | test F1=0.393 rec=0.600 prec=0.293 BA=0.668 AUC=0.743 | {'activation': 'relu', 'alpha': np.float64(0.0297053577148101), 'batch_size': 32, 'class_weight': 'balanced', 'hidden_layer_sizes': (16, 8), 'learning_rate_init': np.float64(0.0016612597523114018)}
+2026-12-13 20:47:07,743 INFO [por_A_early] features=30 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:47:07,956 INFO [por_A_early] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:47:08,169 INFO [por_A_early] Dummy (stratified)     CV F1=0.116±0.026 | test F1=0.053 rec=0.050 prec=0.056 BA=0.448 AUC=0.448 | {}
+2026-12-13 20:47:08,201 INFO [por_A_early] Rule baseline          CV F1=0.513±0.057 | test F1=0.419 rec=0.450 prec=0.391 BA=0.661 AUC=0.661 | {}
+2026-12-13 20:47:08,788 INFO [por_A_early] Logistic Regression    CV F1=0.530±0.095 | test F1=0.364 rec=0.500 prec=0.286 BA=0.636 AUC=0.677 | {'alpha': np.float64(0.5320544481586755), 'class_weight': 'balanced'}
+2026-12-13 20:47:14,890 INFO [por_A_early] Random Forest          CV F1=0.542±0.066 | test F1=0.492 rec=0.750 prec=0.366 BA=0.757 AUC=0.766 | {'class_weight': 'balanced', 'max_depth': 12, 'max_features': 0.5, 'min_samples_leaf': 5, 'min_samples_split': 13, 'n_estimators': 200}
+2026-12-13 20:47:16,841 INFO [por_A_early] Neural Network (MLP)   CV F1=0.555±0.126 | test F1=0.340 rec=0.400 prec=0.296 BA=0.614 AUC=0.707 | {'activation': 'tanh', 'alpha': np.float64(0.028975381254101873), 'batch_size': 16, 'class_weight': 'balanced', 'hidden_layer_sizes': (8,), 'learning_rate_init': np.float64(0.002535875143866749)}
+2026-12-13 20:47:16,845 INFO [por_A_early] features=30 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:47:17,058 INFO [por_A_early] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:47:17,270 INFO [por_A_early] Dummy (stratified)     CV F1=0.133±0.060 | test F1=0.222 rec=0.200 prec=0.250 BA=0.545 AUC=0.545 | {}
+2026-12-13 20:47:17,302 INFO [por_A_early] Rule baseline          CV F1=0.485±0.086 | test F1=0.489 rec=0.550 prec=0.440 BA=0.711 AUC=0.711 | {}
+2026-12-13 20:47:17,907 INFO [por_A_early] Logistic Regression    CV F1=0.481±0.055 | test F1=0.519 rec=0.700 prec=0.412 BA=0.759 AUC=0.820 | {'alpha': np.float64(25.1970312462334), 'class_weight': 'balanced'}
+2026-12-13 20:47:22,693 INFO [por_A_early] Random Forest          CV F1=0.512±0.083 | test F1=0.471 rec=0.600 prec=0.387 BA=0.714 AUC=0.787 | {'class_weight': 'balanced', 'max_depth': 12, 'max_features': 'log2', 'min_samples_leaf': 4, 'min_samples_split': 13, 'n_estimators': 200}
+2026-12-13 20:47:24,039 INFO [por_A_early] Neural Network (MLP)   CV F1=0.483±0.060 | test F1=0.473 rec=0.650 prec=0.371 BA=0.725 AUC=0.715 | {'activation': 'relu', 'alpha': np.float64(0.0010084991764322624), 'batch_size': 64, 'class_weight': 'balanced', 'hidden_layer_sizes': (64,), 'learning_rate_init': np.float64(0.0008355133677970429)}
+2026-12-13 20:47:24,043 INFO [por_A_early] features=30 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:47:24,259 INFO [por_A_early] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:47:24,473 INFO [por_A_early] Dummy (stratified)     CV F1=0.189±0.026 | test F1=0.182 rec=0.200 prec=0.167 BA=0.509 AUC=0.509 | {}
+2026-12-13 20:47:24,505 INFO [por_A_early] Rule baseline          CV F1=0.495±0.109 | test F1=0.465 rec=0.500 prec=0.435 BA=0.691 AUC=0.691 | {}
+2026-12-13 20:47:25,113 INFO [por_A_early] Logistic Regression    CV F1=0.473±0.137 | test F1=0.459 rec=0.700 prec=0.341 BA=0.727 AUC=0.815 | {'alpha': np.float64(11.410444377229634), 'class_weight': 'balanced'}
+2026-12-13 20:47:29,860 INFO [por_A_early] Random Forest          CV F1=0.542±0.061 | test F1=0.516 rec=0.800 prec=0.381 BA=0.782 AUC=0.850 | {'class_weight': 'balanced', 'max_depth': 12, 'max_features': 0.5, 'min_samples_leaf': 10, 'min_samples_split': 18, 'n_estimators': 200}
+2026-12-13 20:47:31,772 INFO [por_A_early] Neural Network (MLP)   CV F1=0.404±0.123 | test F1=0.390 rec=0.400 prec=0.381 BA=0.641 AUC=0.820 | {'activation': 'tanh', 'alpha': np.float64(4.365583024573648e-05), 'batch_size': 16, 'class_weight': 'balanced', 'hidden_layer_sizes': (16,), 'learning_rate_init': np.float64(0.0042317879472876)}
+2026-12-13 20:47:31,776 INFO [por_B_later] features=32 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:47:31,998 INFO [por_B_later] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:47:32,220 INFO [por_B_later] Dummy (stratified)     CV F1=0.107±0.068 | test F1=0.256 rec=0.250 prec=0.263 BA=0.561 AUC=0.561 | {}
+2026-12-13 20:47:32,253 INFO [por_B_later] Rule baseline          CV F1=0.741±0.057 | test F1=0.696 rec=0.800 prec=0.615 BA=0.855 AUC=0.855 | {}
+2026-12-13 20:47:32,842 INFO [por_B_later] Logistic Regression    CV F1=0.714±0.043 | test F1=0.706 rec=0.900 prec=0.581 BA=0.891 AUC=0.960 | {'alpha': np.float64(5.212243650460465), 'class_weight': 'balanced'}
+2026-12-13 20:47:37,827 INFO [por_B_later] Random Forest          CV F1=0.789±0.051 | test F1=0.744 rec=0.800 prec=0.696 BA=0.868 AUC=0.965 | {'class_weight': 'balanced_subsample', 'max_depth': 12, 'max_features': 0.3, 'min_samples_leaf': 6, 'min_samples_split': 4, 'n_estimators': 300}
+2026-12-13 20:47:40,102 INFO [por_B_later] Neural Network (MLP)   CV F1=0.681±0.058 | test F1=0.612 rec=0.750 prec=0.517 BA=0.811 AUC=0.932 | {'activation': 'relu', 'alpha': np.float64(0.005685804153777977), 'batch_size': 64, 'class_weight': 'balanced', 'hidden_layer_sizes': (8,), 'learning_rate_init': np.float64(0.0030546353840421136)}
+2026-12-13 20:47:40,106 INFO [por_B_later] features=32 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:47:40,323 INFO [por_B_later] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:47:40,537 INFO [por_B_later] Dummy (stratified)     CV F1=0.157±0.095 | test F1=0.111 rec=0.100 prec=0.125 BA=0.486 AUC=0.486 | {}
+2026-12-13 20:47:40,569 INFO [por_B_later] Rule baseline          CV F1=0.745±0.074 | test F1=0.667 rec=0.850 prec=0.548 BA=0.861 AUC=0.861 | {}
+2026-12-13 20:47:41,179 INFO [por_B_later] Logistic Regression    CV F1=0.732±0.113 | test F1=0.865 rec=0.800 prec=0.941 BA=0.895 AUC=0.968 | {'alpha': np.float64(0.34263450650962424), 'class_weight': None}
+2026-12-13 20:47:45,373 INFO [por_B_later] Random Forest          CV F1=0.764±0.078 | test F1=0.727 rec=1.000 prec=0.571 BA=0.932 AUC=0.980 | {'class_weight': 'balanced', 'max_depth': None, 'max_features': 0.3, 'min_samples_leaf': 5, 'min_samples_split': 5, 'n_estimators': 100}
+2026-12-13 20:47:47,755 INFO [por_B_later] Neural Network (MLP)   CV F1=0.735±0.102 | test F1=0.800 rec=0.700 prec=0.933 BA=0.845 AUC=0.962 | {'activation': 'tanh', 'alpha': np.float64(0.036558461138986045), 'batch_size': 16, 'class_weight': None, 'hidden_layer_sizes': (32,), 'learning_rate_init': np.float64(0.00457673139127105)}
+2026-12-13 20:47:47,759 INFO [por_B_later] features=32 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:47:47,962 INFO [por_B_later] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:47:48,161 INFO [por_B_later] Dummy (stratified)     CV F1=0.074±0.066 | test F1=0.171 rec=0.150 prec=0.200 BA=0.520 AUC=0.520 | {}
+2026-12-13 20:47:48,194 INFO [por_B_later] Rule baseline          CV F1=0.710±0.038 | test F1=0.809 rec=0.950 prec=0.704 BA=0.939 AUC=0.939 | {}
+2026-12-13 20:47:48,762 INFO [por_B_later] Logistic Regression    CV F1=0.710±0.053 | test F1=0.750 rec=0.900 prec=0.643 BA=0.905 AUC=0.969 | {'alpha': np.float64(2.055919927891811), 'class_weight': 'balanced'}
+2026-12-13 20:47:53,171 INFO [por_B_later] Random Forest          CV F1=0.752±0.038 | test F1=0.766 rec=0.900 prec=0.667 BA=0.909 AUC=0.977 | {'class_weight': 'balanced', 'max_depth': 12, 'max_features': 0.5, 'min_samples_leaf': 1, 'min_samples_split': 8, 'n_estimators': 300}
+2026-12-13 20:47:55,789 INFO [por_B_later] Neural Network (MLP)   CV F1=0.677±0.098 | test F1=0.750 rec=0.900 prec=0.643 BA=0.905 AUC=0.965 | {'activation': 'tanh', 'alpha': np.float64(0.0004884709564090139), 'batch_size': 16, 'class_weight': 'balanced', 'hidden_layer_sizes': (64, 32), 'learning_rate_init': np.float64(0.0006344498267406296)}
+2026-12-13 20:47:55,793 INFO [por_B_later] features=32 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:47:55,995 INFO [por_B_later] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:47:56,204 INFO [por_B_later] Dummy (stratified)     CV F1=0.138±0.044 | test F1=0.146 rec=0.150 prec=0.143 BA=0.493 AUC=0.493 | {}
+2026-12-13 20:47:56,235 INFO [por_B_later] Rule baseline          CV F1=0.711±0.083 | test F1=0.816 rec=1.000 prec=0.690 BA=0.959 AUC=0.959 | {}
+2026-12-13 20:47:56,827 INFO [por_B_later] Logistic Regression    CV F1=0.756±0.091 | test F1=0.757 rec=0.700 prec=0.824 BA=0.836 AUC=0.970 | {'alpha': np.float64(0.5643084246074408), 'class_weight': None}
+2026-12-13 20:48:01,596 INFO [por_B_later] Random Forest          CV F1=0.747±0.086 | test F1=0.737 rec=0.700 prec=0.778 BA=0.832 AUC=0.973 | {'class_weight': None, 'max_depth': 16, 'max_features': 0.5, 'min_samples_leaf': 7, 'min_samples_split': 9, 'n_estimators': 300}
+2026-12-13 20:48:03,806 INFO [por_B_later] Neural Network (MLP)   CV F1=0.692±0.078 | test F1=0.750 rec=0.750 prec=0.750 BA=0.852 AUC=0.964 | {'activation': 'relu', 'alpha': np.float64(1.3535062874577557e-05), 'batch_size': 64, 'class_weight': 'balanced', 'hidden_layer_sizes': (64, 32), 'learning_rate_init': np.float64(0.005876930847591355)}
+2026-12-13 20:48:03,810 INFO [por_B_later] features=32 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:48:04,023 INFO [por_B_later] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:48:04,234 INFO [por_B_later] Dummy (stratified)     CV F1=0.124±0.052 | test F1=0.162 rec=0.150 prec=0.176 BA=0.511 AUC=0.511 | {}
+2026-12-13 20:48:04,265 INFO [por_B_later] Rule baseline          CV F1=0.749±0.018 | test F1=0.640 rec=0.800 prec=0.533 BA=0.836 AUC=0.836 | {}
+2026-12-13 20:48:04,840 INFO [por_B_later] Logistic Regression    CV F1=0.760±0.081 | test F1=0.727 rec=0.600 prec=0.923 BA=0.795 AUC=0.937 | {'alpha': np.float64(0.9515603048249156), 'class_weight': None}
+2026-12-13 20:48:10,451 INFO [por_B_later] Random Forest          CV F1=0.777±0.042 | test F1=0.696 rec=0.800 prec=0.615 BA=0.855 AUC=0.948 | {'class_weight': 'balanced_subsample', 'max_depth': None, 'max_features': 0.3, 'min_samples_leaf': 3, 'min_samples_split': 14, 'n_estimators': 500}
+2026-12-13 20:48:12,676 INFO [por_B_later] Neural Network (MLP)   CV F1=0.737±0.039 | test F1=0.652 rec=0.750 prec=0.577 BA=0.825 AUC=0.927 | {'activation': 'tanh', 'alpha': np.float64(0.612444728337644), 'batch_size': 16, 'class_weight': 'balanced', 'hidden_layer_sizes': (32,), 'learning_rate_init': np.float64(0.007288347811224537)}
+2026-12-13 20:48:12,681 INFO [por_B_later] features=32 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:48:12,905 INFO [por_B_later] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:48:13,122 INFO [por_B_later] Dummy (stratified)     CV F1=0.112±0.064 | test F1=0.121 rec=0.100 prec=0.154 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:48:13,154 INFO [por_B_later] Rule baseline          CV F1=0.758±0.087 | test F1=0.625 rec=0.750 prec=0.536 BA=0.816 AUC=0.816 | {}
+2026-12-13 20:48:13,735 INFO [por_B_later] Logistic Regression    CV F1=0.694±0.073 | test F1=0.704 rec=0.950 prec=0.559 BA=0.907 AUC=0.962 | {'alpha': np.float64(47.00012403742893), 'class_weight': 'balanced'}
+2026-12-13 20:48:18,496 INFO [por_B_later] Random Forest          CV F1=0.797±0.086 | test F1=0.625 rec=0.750 prec=0.536 BA=0.816 AUC=0.955 | {'class_weight': 'balanced_subsample', 'max_depth': 4, 'max_features': 0.3, 'min_samples_leaf': 6, 'min_samples_split': 8, 'n_estimators': 500}
+2026-12-13 20:48:21,048 INFO [por_B_later] Neural Network (MLP)   CV F1=0.715±0.054 | test F1=0.623 rec=0.950 prec=0.463 BA=0.875 AUC=0.937 | {'activation': 'relu', 'alpha': np.float64(7.341923653641992e-05), 'batch_size': 16, 'class_weight': 'balanced', 'hidden_layer_sizes': (32,), 'learning_rate_init': np.float64(0.0015625419545439274)}
+2026-12-13 20:48:21,053 INFO [por_B_later] features=32 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:48:21,256 INFO [por_B_later] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:48:21,456 INFO [por_B_later] Dummy (stratified)     CV F1=0.106±0.086 | test F1=0.195 rec=0.200 prec=0.190 BA=0.523 AUC=0.523 | {}
+2026-12-13 20:48:21,489 INFO [por_B_later] Rule baseline          CV F1=0.720±0.053 | test F1=0.760 rec=0.950 prec=0.633 BA=0.925 AUC=0.925 | {}
+2026-12-13 20:48:22,041 INFO [por_B_later] Logistic Regression    CV F1=0.741±0.083 | test F1=0.769 rec=0.750 prec=0.789 BA=0.857 AUC=0.963 | {'alpha': np.float64(2.406279623651166), 'class_weight': None}
+2026-12-13 20:48:27,146 INFO [por_B_later] Random Forest          CV F1=0.736±0.050 | test F1=0.842 rec=0.800 prec=0.889 BA=0.891 AUC=0.988 | {'class_weight': None, 'max_depth': 16, 'max_features': 0.5, 'min_samples_leaf': 10, 'min_samples_split': 20, 'n_estimators': 200}
+2026-12-13 20:48:29,256 INFO [por_B_later] Neural Network (MLP)   CV F1=0.733±0.053 | test F1=0.643 rec=0.900 prec=0.500 BA=0.868 AUC=0.940 | {'activation': 'tanh', 'alpha': np.float64(1.896063440989486e-05), 'batch_size': 16, 'class_weight': 'balanced', 'hidden_layer_sizes': (32,), 'learning_rate_init': np.float64(0.003421048942972769)}
+2026-12-13 20:48:29,260 INFO [por_B_later] features=32 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:48:29,478 INFO [por_B_later] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:48:29,694 INFO [por_B_later] Dummy (stratified)     CV F1=0.116±0.026 | test F1=0.053 rec=0.050 prec=0.056 BA=0.448 AUC=0.448 | {}
+2026-12-13 20:48:29,726 INFO [por_B_later] Rule baseline          CV F1=0.717±0.071 | test F1=0.760 rec=0.950 prec=0.633 BA=0.925 AUC=0.925 | {}
+2026-12-13 20:48:30,331 INFO [por_B_later] Logistic Regression    CV F1=0.747±0.098 | test F1=0.714 rec=0.750 prec=0.682 BA=0.843 AUC=0.922 | {'alpha': np.float64(0.13375871005090853), 'class_weight': None}
+2026-12-13 20:48:37,081 INFO [por_B_later] Random Forest          CV F1=0.757±0.054 | test F1=0.720 rec=0.900 prec=0.600 BA=0.895 AUC=0.957 | {'class_weight': 'balanced_subsample', 'max_depth': None, 'max_features': 'log2', 'min_samples_leaf': 2, 'min_samples_split': 17, 'n_estimators': 500}
+2026-12-13 20:48:39,038 INFO [por_B_later] Neural Network (MLP)   CV F1=0.715±0.075 | test F1=0.375 rec=0.300 prec=0.500 BA=0.623 AUC=0.901 | {'activation': 'tanh', 'alpha': np.float64(4.597569508246196e-05), 'batch_size': 32, 'class_weight': None, 'hidden_layer_sizes': (64,), 'learning_rate_init': np.float64(0.0019352174397448553)}
+2026-12-13 20:48:39,042 INFO [por_B_later] features=32 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:48:39,297 INFO [por_B_later] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:48:39,495 INFO [por_B_later] Dummy (stratified)     CV F1=0.133±0.060 | test F1=0.222 rec=0.200 prec=0.250 BA=0.545 AUC=0.545 | {}
+2026-12-13 20:48:39,526 INFO [por_B_later] Rule baseline          CV F1=0.725±0.045 | test F1=0.739 rec=0.850 prec=0.654 BA=0.884 AUC=0.884 | {}
+2026-12-13 20:48:40,099 INFO [por_B_later] Logistic Regression    CV F1=0.748±0.043 | test F1=0.750 rec=0.750 prec=0.750 BA=0.852 AUC=0.970 | {'alpha': np.float64(1.1319777875778911), 'class_weight': None}
+2026-12-13 20:48:45,208 INFO [por_B_later] Random Forest          CV F1=0.765±0.076 | test F1=0.703 rec=0.650 prec=0.765 BA=0.807 AUC=0.960 | {'class_weight': None, 'max_depth': None, 'max_features': 0.5, 'min_samples_leaf': 3, 'min_samples_split': 8, 'n_estimators': 500}
+2026-12-13 20:48:46,587 INFO [por_B_later] Neural Network (MLP)   CV F1=0.695±0.055 | test F1=0.600 rec=0.600 prec=0.600 BA=0.764 AUC=0.911 | {'activation': 'relu', 'alpha': np.float64(1.831306874592821e-05), 'batch_size': 64, 'class_weight': None, 'hidden_layer_sizes': (16, 8), 'learning_rate_init': np.float64(0.006455853535322592)}
+2026-12-13 20:48:46,591 INFO [por_B_later] features=32 train=519 (fail=80) test=130 (fail=20)
+2026-12-13 20:48:46,799 INFO [por_B_later] Dummy (majority)       CV F1=0.000±0.000 | test F1=0.000 rec=0.000 prec=0.000 BA=0.500 AUC=0.500 | {}
+2026-12-13 20:48:47,001 INFO [por_B_later] Dummy (stratified)     CV F1=0.189±0.026 | test F1=0.182 rec=0.200 prec=0.167 BA=0.509 AUC=0.509 | {}
+2026-12-13 20:48:47,032 INFO [por_B_later] Rule baseline          CV F1=0.714±0.039 | test F1=0.776 rec=0.950 prec=0.655 BA=0.930 AUC=0.930 | {}
+2026-12-13 20:48:47,654 INFO [por_B_later] Logistic Regression    CV F1=0.704±0.074 | test F1=0.694 rec=0.850 prec=0.586 BA=0.870 AUC=0.955 | {'alpha': np.float64(0.6689598746829272), 'class_weight': 'balanced'}
+2026-12-13 20:48:52,953 INFO [por_B_later] Random Forest          CV F1=0.739±0.041 | test F1=0.792 rec=0.950 prec=0.679 BA=0.934 AUC=0.981 | {'class_weight': 'balanced_subsample', 'max_depth': 16, 'max_features': 'log2', 'min_samples_leaf': 1, 'min_samples_split': 17, 'n_estimators': 500}
+2026-12-13 20:48:55,017 INFO [por_B_later] Neural Network (MLP)   CV F1=0.660±0.107 | test F1=0.766 rec=0.900 prec=0.667 BA=0.909 AUC=0.960 | {'activation': 'tanh', 'alpha': np.float64(4.365583024573648e-05), 'batch_size': 16, 'class_weight': 'balanced', 'hidden_layer_sizes': (16,), 'learning_rate_init': np.float64(0.0042317879472876)}
+2026-12-13 20:48:55,217 INFO Finished in 1387.4 s

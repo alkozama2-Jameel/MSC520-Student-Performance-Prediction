@@ -1,0 +1,15 @@
+,,f1_fail,f1_fail,recall_fail,recall_fail,balanced_accuracy,balanced_accuracy,roc_auc,roc_auc,pr_auc,pr_auc
+,,mean,std,mean,std,mean,std,mean,std,mean,std
+scenario,model,,,,,,,,,,
+A_early,Dummy (majority),0.0,0.0,0.0,0.0,0.5,0.0,0.5,0.0,0.1538,0.0
+A_early,Dummy (stratified),0.162,0.0583,0.155,0.0599,0.5098,0.0316,0.5098,0.0316,0.1596,0.0102
+A_early,Logistic Regression,0.4634,0.058,0.655,0.0896,0.7202,0.0451,0.8064,0.0575,0.4601,0.0801
+A_early,Neural Network (MLP),0.4153,0.0638,0.555,0.1301,0.678,0.0567,0.7661,0.0483,0.4214,0.0737
+A_early,Random Forest,0.4974,0.0345,0.695,0.1343,0.7484,0.0443,0.8371,0.042,0.4963,0.0755
+A_early,Rule baseline,0.5015,0.0548,0.515,0.0818,0.7089,0.0379,0.7089,0.0379,0.3309,0.0467
+B_later,Dummy (majority),0.0,0.0,0.0,0.0,0.5,0.0,0.5,0.0,0.1538,0.0
+B_later,Dummy (stratified),0.162,0.0583,0.155,0.0599,0.5098,0.0316,0.5098,0.0316,0.1596,0.0102
+B_later,Logistic Regression,0.7436,0.0497,0.795,0.1066,0.8652,0.0354,0.9575,0.0159,0.8282,0.0479
+B_later,Neural Network (MLP),0.6571,0.1228,0.75,0.1929,0.8277,0.0841,0.94,0.0229,0.7503,0.0853
+B_later,Random Forest,0.7351,0.0584,0.825,0.1112,0.8739,0.046,0.9684,0.0133,0.8614,0.0652
+B_later,Rule baseline,0.7287,0.0682,0.885,0.0851,0.893,0.0489,0.893,0.0489,0.5704,0.0886

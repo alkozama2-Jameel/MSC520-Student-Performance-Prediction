@@ -1,0 +1,43 @@
+{
+  "por": {
+    "n_rows": 649,
+    "n_columns_raw": 34,
+    "n_missing": 0,
+    "n_duplicate_rows": 0,
+    "fail_count": 100,
+    "fail_rate": 0.15408320493066255,
+    "g3_zero_count": 15
+  },
+  "mat": {
+    "n_rows": 395,
+    "n_columns_raw": 34,
+    "n_missing": 0,
+    "n_duplicate_rows": 0,
+    "fail_count": 130,
+    "fail_rate": 0.3291139240506329,
+    "g3_zero_count": 38
+  },
+  "overlap_por_mat": {
+    "merge_key": [
+      "school",
+      "sex",
+      "age",
+      "address",
+      "famsize",
+      "Pstatus",
+      "Medu",
+      "Fedu",
+      "Mjob",
+      "Fjob",
+      "reason",
+      "nursery",
+      "internet"
+    ],
+    "matched_pairs": 382,
+    "por_rows_with_key_duplicates": 12,
+    "mat_rows_with_key_duplicates": 4,
+    "mat_rows_matched": 370,
+    "por_rows_matched": 374,
+    "matched_fail_agreement": 0.7041884816753927
+  }
+}

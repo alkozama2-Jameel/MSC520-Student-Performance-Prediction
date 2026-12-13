@@ -1,0 +1,97 @@
+{
+  "utc_time": "2026-12-13T20:25:47+00:00",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "cpu_count": 4,
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scikit-learn": "1.10.0",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "config": {
+    "project": "MSC520-Student-Performance-Prediction",
+    "random_seed": 42,
+    "data": {
+      "raw_dir": "data/raw",
+      "files": {
+        "por": "student-por.csv",
+        "mat": "student-mat.csv"
+      },
+      "sha256": {
+        "por": "a7594a11d7771c0efe1a740824e0e833da9c4cad07c39a9766a874575563fb3f",
+        "mat": "e47f9ee225e1ee6e69b7564e6dac7123e80b8486677fe111f351964cef5dec80"
+      },
+      "separator": ";",
+      "primary_dataset": "por",
+      "replication_datasets": [
+        "mat"
+      ]
+    },
+    "target": {
+      "source_column": "G3",
+      "pass_threshold": 10,
+      "positive_class": "Fail (G3 < 10) = 1"
+    },
+    "scenarios": {
+      "A_early": {
+        "description": "Early prediction: demographic, social and school attributes only",
+        "drop_columns": [
+          "G1",
+          "G2",
+          "G3"
+        ]
+      },
+      "B_later": {
+        "description": "Later-stage prediction: adds first- and second-period grades",
+        "drop_columns": [
+          "G3"
+        ]
+      }
+    },
+    "split": {
+      "test_size": 0.2,
+      "stratify": true
+    },
+    "cross_validation": {
+      "n_splits": 5,
+      "shuffle": true
+    },
+    "tuning": {
+      "method": "RandomizedSearchCV",
+      "scoring": "f1 (positive class = Fail)",
+      "n_iter": {
+        "logistic_regression": 20,
+        "random_forest": 40,
+        "neural_network": 40
+      }
+    },
+    "evaluation": {
+      "decision_threshold": 0.5,
+      "bootstrap_resamples": 2000,
+      "confidence_level": 0.95,
+      "inference_timing_repeats": 20
+    },
+    "explainability": {
+      "method": "permutation_importance",
+      "scoring": "average_precision",
+      "n_repeats": 30
+    },
+    "repeated_splits": {
+      "n_seeds": 10,
+      "first_seed": 100,
+      "n_iter_per_model": 10,
+      "datasets": [
+        "por"
+      ]
+    },
+    "fairness": {
+      "attributes": [
+        "sex",
+        "address",
+        "school"
+      ]
+    }
+  },
+  "mode": "full"
+}
