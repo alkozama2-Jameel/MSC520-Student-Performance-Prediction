@@ -116,8 +116,8 @@ ROC-AUC is the probability that a random failing student is ranked above a rando
 > احفظ هذه الأرقام الأساسية.
 
 **24. So which algorithm is better?**
-Random Forest, modestly. It beat the MLP in 8 of 10 repeated splits in both scenarios and varied less. But on the main split the difference was within the confidence intervals, a sign test gives p ≈ 0.11, and logistic regression does as well as RF. So I would not claim RF is significantly better.
-> الغابات العشوائية أفضل بفارق بسيط، لكنه غير حاسم إحصائيًا.
+Neither, universally. On the held-out Portuguese split the MLP had the highest F1 (0.435 vs 0.417 in A, 0.773 vs 0.694 in B). Across 10 re-tuned splits RF won 8 of 10 in both scenarios and varied less (sign test p ≈ 0.11). On Mathematics RF, logistic regression and the rule were competitive. So RF is more stable, the MLP can win on a given split, and logistic regression is as good as either.
+> لا يوجد فائز مطلق: الشبكة العصبية فازت في تقسيم الاختبار الرئيسي، والغابات العشوائية أكثر ثباتًا عبر التقسيمات العشرة.
 
 **25. Why did the MLP win on the main split in Scenario B?**
 Both models found the same 17 of 20 failing students. The MLP simply raised 5 fewer false alarms (7 vs 12). The paired interval excludes zero on that split, but the repeated-split study shows this does not generalise. One 130-student test set can mislead.
@@ -171,4 +171,4 @@ Seeds are fixed (42, and 100–109), and every number in the report and slides i
 2. Run `python -m pytest -q` (11 tests pass in about 3 seconds).
 3. Run `python -m src.main --quick` (about 2–3 minutes) and show the log lines as each model finishes.
 4. Open the notebook: data checks, then the results table, then the figures.
-5. Open `results/metrics/test_predictions_por_A_early.csv` and explain one false negative.
+5. After your local run, open `results/metrics/test_predictions_por_A_early.csv` (generated locally, not in Git) and explain one false negative.

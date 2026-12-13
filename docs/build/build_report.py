@@ -193,7 +193,7 @@ t.runs[0].bold = True
 doc.add_paragraph()
 para("Individual Technical Report", align=WD_ALIGN_PARAGRAPH.CENTER, size=12)
 doc.add_paragraph()
-for line in ("Student: Jameel Salem Hamed Albalawi", "Student ID: 202614010",
+for line in ("Student: Jameel Salem Hamed Albalawi",
              "Instructor: Dr. Mohammad A. Mezher", "Submission date: December 2026",
              "Repository: github.com/alkozama2-Jameel/MSC520-Student-Performance-Prediction (branch development-v2 / tag v2.0.0)"):
     para(line, align=WD_ALIGN_PARAGRAPH.CENTER, size=11)
@@ -221,11 +221,12 @@ para(
     "students were still missed. "
     f"With first- and second-period grades (Scenario B), F1 rose to {f3(mB.loc[RF,'f1_fail'])} (RF) and "
     f"{f3(mB.loc[MLP,'f1_fail'])} (MLP), but the simple rule \"G2 < 10\" already achieved {f3(mB.loc[RULE,'f1_fail'])}. "
-    "On the primary split the RF-MLP differences were within bootstrap uncertainty, but over ten re-tuned random splits RF "
-    "had higher F1 than the MLP in 8 of 10 splits in both scenarios and was more stable, while logistic regression matched "
-    "RF. Permutation importance identified past failures and school as the main early signals and G2/G1 as dominant "
-    "later. The evidence favours RF (or simpler logistic regression) over the MLP for this small tabular dataset, with "
-    "modest margins, and the system is positioned strictly as a decision-support prototype. Fairness "
+    "On the held-out Portuguese test split the MLP had the highest F1 in both scenarios, although its margin over RF was "
+    "within bootstrap uncertainty in Scenario A; over ten re-tuned random splits, by contrast, RF had the higher F1 in 8 of 10 "
+    "splits and was more stable, and on the Mathematics replication RF, logistic regression and the rule were at least as "
+    "good as the MLP. Neither algorithm is universally superior. Permutation importance identified past failures and school "
+    "as the main early signals and G2/G1 as dominant later; a sensitivity run without absences checked a possible "
+    "temporal-leakage source. The system is positioned strictly as a decision-support prototype. Fairness "
     "slicing, privacy, licensing and validity limits are discussed.")
 para("Random forest; neural network; educational data mining; at-risk students; early warning; "
      "class imbalance; explainable AI; fairness.", bold_lead="Keywords: ")
@@ -519,7 +520,30 @@ para(
     f"(RF − MLP {diff(qB, RF, MLP, 'f1_fail')}). As in the original study, the naive grade rule is as good as the learned "
     "models for Mathematics once G2 is known.")
 
-h2("8.5 Computational cost")
+SENS = ROOT / "results" / "metrics" / "sensitivity_A_early_no_absences_summary.json"
+if SENS.exists():
+    import json as _json
+    sv = _json.loads(SENS.read_text())
+    h2("8.5 Sensitivity check: early prediction without absences")
+    para(
+        "The absence count comes from the school report of the same year as G3, so at a true start-of-year prediction time "
+        "it would not yet be known; Scenario A as defined above is therefore better described as \"early, before any grades\" "
+        "than \"start of year\". To measure the effect, Scenario A was re-run with the identical protocol but without absences "
+        "(src/sensitivity_absences.py). Test F1 (Fail) changed as follows: "
+        + "; ".join(f"{dsn} – RF {mm.loc[RF,'f1_fail']:.3f} → {sv[ds][RF]['f1_fail']:.3f}, MLP {mm.loc[MLP,'f1_fail']:.3f} → "
+                    f"{sv[ds][MLP]['f1_fail']:.3f}, ROC-AUC RF {mm.loc[RF,'roc_auc']:.3f} → {sv[ds][RF]['roc_auc']:.3f}"
+                    for ds, dsn, mm in (("por", "Portuguese", mA), ("mat", "Mathematics", xA)))
+        + ". For RF and logistic regression the changes stay within the original bootstrap intervals (on Portuguese RF even "
+        "improved), so their early-prediction results do not depend on absences. The MLP on Mathematics deteriorated sharply "
+        f"(ROC-AUC {xA.loc[MLP,'roc_auc']:.3f} → {sv['mat'][MLP]['roc_auc']:.3f}) although its selected configuration had the "
+        "highest CV F1; because RF and logistic regression were barely affected, this more likely reflects the MLP's "
+        "sensitivity to the configuration chosen on a small training set than information carried by absences, but one run "
+        "cannot separate the two. The held-out ranking of RF and MLP also flips on Portuguese without absences, reinforcing "
+        "that neither is universally better. A deployable early-warning model should use only absences recorded up to the "
+        "prediction date.")
+    h2("8.6 Computational cost")
+else:
+    h2("8.5 Computational cost")
 table(["Model", "Search time (s)", "Refit time (s)", "Inference, 130 students (ms)"],
       [[m, f"{mA.loc[m,'search_time_s']:.1f}", f"{mA.loc[m,'refit_time_s']:.3f}", f"{mA.loc[m,'inference_time_ms']:.1f}"]
        for m in (LR, RF, MLP)],
@@ -557,12 +581,13 @@ para(
     "RQ1. Early prediction from background variables is possible but weak: the best models find about half of failing "
     "students while raising roughly two false alarms per true alert. With period grades, about 85–90 % of failing students "
     "are found, but this information arrives late in the year and a one-line rule captures most of it. "
-    "RQ2. On the primary split the two models are statistically indistinguishable in Scenario A, and the MLP is ahead in "
-    "Scenario B only by a few false alarms. The repeated-split study gives the more reliable picture: RF is ahead of the "
-    "MLP in most splits, by about 0.08 F1 on average, with lower variance and better ranking (ROC-AUC, PR-AUC); the MLP's "
-    "performance depends more on the particular split and on tuning. RF is therefore the better choice of the two on this "
-    "evidence, but the margin is modest, not conclusive at conventional significance, and logistic regression is as good as "
-    "RF. This agrees with Cortez and Silva (2008) and with tabular benchmarks (Grinsztajn et al., 2022): on a few hundred "
+    "RQ2. The evidence does not support a universal winner. On the held-out Portuguese test split the MLP has the highest "
+    "F1 in both scenarios (negligibly in A; in B by five fewer false alarms, with identical failing students found). Across "
+    "ten re-tuned resplits RF is ahead in most splits, by about 0.08 F1 on average, with lower variance and better ranking, "
+    "which suggests the MLP's single-split advantage is split-specific; this tendency is not conclusive at conventional "
+    "significance (sign test p ≈ 0.11). On Mathematics, RF, logistic regression and the rule are at least as good as the "
+    "MLP. A defensible summary is that RF is the more stable of the two, the MLP can match or exceed it on a given split, "
+    "and logistic regression is as good as either. This agrees with Cortez and Silva (2008) and with tabular benchmarks (Grinsztajn et al., 2022): on a few hundred "
     "students and about 30 coarse features, information content rather than model flexibility limits performance. RF "
     "over-fits its training folds visibly (CV training F1 near 1.0 in Scenario B) yet still generalises at least as well, "
     "as expected for an averaging ensemble; the MLP is cheaper to tune but harder to interpret and less stable in both "
@@ -627,6 +652,7 @@ bullets([
     "Small samples: 130 (Portuguese) and 79 (Mathematics) test students, with 20 and 26 failures, give wide intervals; differences below about 0.1 in F1 cannot be resolved.",
     "Single context: two schools, one country, one school year, self-reported questionnaire data; no temporal or external validation. The Mathematics replication shares about 370 students with the primary data and is not independent.",
     "Coarse features: ordinal survey items and no behavioural or engagement data limit early prediction; the ceiling is set by information, not by the algorithm.",
+    "Temporal availability: absences are recorded over the same school year as G3; a sensitivity run without them is reported in Section 8.5.",
     "Fixed 0.5 threshold and F1-based tuning; probability calibration was not optimised, and other cost trade-offs could change the ranking.",
     "Search budgets were modest (40 candidates) and the MLP family was restricted to shallow networks by design.",
     "Fairness analysis is under-powered and limited to three attributes; intersectional groups were not analysed.",
@@ -638,10 +664,11 @@ h1("13. Conclusion and Future Work")
 para(
     "A reproducible, leakage-safe pipeline was built and executed to compare Random Forest and a multilayer perceptron for "
     "predicting student failure. Both models clearly beat chance; in early prediction they rank students much better than a "
-    "transparent rule, and once period grades are known the simple rule G2 < 10 is about as good on F1. The answer to "
-    "\"which algorithm is better?\" is: Random Forest, modestly - it was ahead of the MLP in 8 of 10 repeated splits in each "
-    "scenario, more stable and better at ranking - but its margin over the MLP is small relative to sampling noise, it is "
-    "not better than logistic regression, and both models are limited by the information in the data. For practice, the most useful "
+    "transparent rule, and once period grades are known the simple rule G2 < 10 is about as good on F1. Neither algorithm "
+    "is universally better: the MLP achieved the highest held-out F1 on the Portuguese test split, whereas RF was ahead in "
+    "8 of 10 re-tuned resplits, more stable and better at ranking, and on Mathematics RF, logistic regression and the rule "
+    "were competitive. All differences are small relative to sampling noise, and both models are limited by the information "
+    "in the data. For practice, the most useful "
     "contribution is early (Scenario A) screening, where models add information beyond a simple rule, provided it is used "
     "with human oversight. Future work: larger and local data (e.g., the Open University Learning Analytics dataset; "
     "Kuzilek et al., 2017, or institutional data with ethics approval), engagement features collected during the term, "

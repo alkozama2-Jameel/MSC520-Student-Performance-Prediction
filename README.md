@@ -1,7 +1,7 @@
 # Student Performance Prediction with AI: Random Forest vs Neural Network
 
 **MSC 520 – Artificial Intelligence, Fall 2026 · Fahad Bin Sultan University**
-Student: Jameel Salem Hamed Albalawi (202614010) · Instructor: Dr. Mohammad A. Mezher
+Student: Jameel Salem Hamed Albalawi · Instructor: Dr. Mohammad A. Mezher
 
 > Repository: https://github.com/alkozama2-Jameel/MSC520-Student-Performance-Prediction · Version 2.0.0 (branch `development-v2`). Release v1.0.0 (21 Nov 2026, Mathematics-only study) is preserved in Git history and in `archive/v1.0.0/`; see [CHANGELOG.md](CHANGELOG.md) and [docs/v1_audit.md](docs/v1_audit.md).
 
@@ -59,7 +59,7 @@ Random seed 42 (seeds 100–109 for the repeated-split study). Details: [docs/re
 
 ## Method in brief
 
-Stratified 80/20 split → randomised hyperparameter search with 5-fold stratified CV on the training split only (F1 for the Fail class; RF 40, MLP 40, logistic regression 20 candidates; `class_weight` tuned for all) → refit → single evaluation on the untouched test set → 2,000× bootstrap CIs, paired model differences, permutation importance, subgroup slicing, error analysis → repeat on 10 new splits. Baselines: majority and stratified dummies, a one-rule teacher heuristic (A: past failure ≥ 1; B: G2 < 10) and logistic regression. Diagrams: [docs/architecture.md](docs/architecture.md).
+Stratified 80/20 split → randomised hyperparameter search with 5-fold stratified CV on the training split only (F1 for the Fail class; RF 40, MLP 40, logistic regression 20 candidates; `class_weight` tuned for all) → refit → single evaluation on the untouched test set → 2,000× bootstrap CIs, paired model differences, permutation importance, subgroup slicing, error analysis → repeat on 10 new splits. Sensitivity check: Scenario A without `absences` (recorded over the same school year as G3): `python -m src.sensitivity_absences` (report §8.5). Baselines: majority and stratified dummies, a one-rule teacher heuristic (A: past failure ≥ 1; B: G2 < 10) and logistic regression. Diagrams: [docs/architecture.md](docs/architecture.md).
 
 ## Main results (executed run, `results/metrics/`)
 
@@ -95,7 +95,7 @@ Stratified 80/20 split → randomised hyperparameter search with 5-fold stratifi
 | Neural Network (MLP) | 0.415 ± 0.064 | 0.657 ± 0.123 |
 
 
-**Interpretation.** Early prediction beats chance but finds only about half of failing students. With G1/G2 the one-line rule *G2 < 10* is about as good on F1 as any learned model. On the primary split RF and MLP are statistically indistinguishable (Scenario A) or differ by a few false alarms (Scenario B, MLP ahead); across 10 re-tuned splits RF beats the MLP in 8/10 splits in both scenarios and is more stable, but the margin is modest (sign test p ≈ 0.11) and logistic regression is as good as RF. Early drivers: past failures, school, higher-education aspiration; later: G2 and G1. Full analysis: [report/Final_Technical_Report.pdf](report/Final_Technical_Report.pdf).
+**Interpretation.** Early prediction beats chance but finds only about half of failing students. With G1/G2 the one-line rule *G2 < 10* is about as good on F1 as any learned model. **Neither algorithm is universally superior.** On the held-out Portuguese split the MLP has the highest F1 in both scenarios (in A within noise; in B by five fewer false alarms). Across 10 re-tuned splits RF is ahead in 8/10 splits in both scenarios and more stable (sign test p ≈ 0.11, not conclusive). On Mathematics, RF, logistic regression and the rule are at least as good as the MLP. The Mathematics run is a replication on largely the same students (382 overlap), not independent external validation. Early drivers: past failures, school, higher-education aspiration; later: G2 and G1. Full analysis: [report/Final_Technical_Report.pdf](report/Final_Technical_Report.pdf).
 
 ## Limitations and ethics (summary)
 

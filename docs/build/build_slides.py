@@ -104,7 +104,7 @@ def stat(slide, x, y, w, value, label, color=NAVY):
 
 
 def footer(slide, n):
-    text(slide, 0.6, 7.0, 9, 0.35, "MSC 520 – Artificial Intelligence | J. S. H. Albalawi (202614010)", size=10, color=MUTED)
+    text(slide, 0.6, 7.0, 9, 0.35, "MSC 520 – Artificial Intelligence | J. S. H. Albalawi", size=10, color=MUTED)
     text(slide, 11.8, 7.0, 0.9, 0.35, str(n), size=10, color=MUTED, align=PP_ALIGN.RIGHT)
 
 
@@ -152,7 +152,7 @@ text(s, 0.8, 1.3, 11.7, 2.2, "Predicting Student Failure with AI: Random Forest 
      size=40, color=WHITE, font=HEAD, bold=True)
 text(s, 0.8, 3.4, 11.7, 0.6, "Early and later-stage identification of at-risk students on real school data",
      size=20, color=RGBColor(0xC9, 0xDB, 0xEE))
-text(s, 0.8, 4.7, 11.7, 1.6, ["Jameel Salem Hamed Albalawi  |  Student ID 202614010",
+text(s, 0.8, 4.7, 11.7, 1.6, ["Jameel Salem Hamed Albalawi",
                               "MSC 520 – Artificial Intelligence  |  Dr. Mohammad A. Mezher",
                               "Fahad Bin Sultan University  |  Fall 2026"], size=16, color=WHITE)
 notes(s, "Good morning. My project asks whether AI can identify students who will fail a course early enough to help them, "
@@ -321,7 +321,7 @@ notes(s, f"Early prediction works better than chance but is weak: about half of 
 
 # ---------------------------------------------------------------- 8 Comparison
 s = prs.slides.add_slide(BLANK)
-title(s, "RF vs MLP: is either reliably better?")
+title(s, "RF vs MLP: no universal winner")
 picture(s, "repeated_por_A_early.png", 0.6, 1.45, w=6.4)
 
 
@@ -342,13 +342,14 @@ bullets(s, 7.3, 1.5, 5.5, 5.3, [
     ("Across 10 re-tuned splits: ", f"RF > MLP in {wa}/{n} (A) and {wb}/{n} (B); mean F1 RF {rs('A_early', RF):.2f} vs MLP {rs('A_early', MLP):.2f} (A)"),
     ("Ranking: ", f"RF ROC-AUC {mA.loc[RF,'roc_auc']:.2f} vs MLP {mA.loc[MLP,'roc_auc']:.2f} in A"),
     ("Cost: ", f"RF search {mA.loc[RF,'search_time_s']:.0f} s vs MLP {mA.loc[MLP,'search_time_s']:.0f} s; both < 20 ms to score 130 students"),
-    ("Verdict: ", "RF modestly better and more stable (sign test p ≈ 0.11, not conclusive); logistic regression ≈ RF"),
+    ("Verdict: ", "MLP best on the held-out split; RF ahead on average over resplits and more stable (p ≈ 0.11); on Math RF, LR and rule competitive"),
 ], size=14)
 footer(s, 8)
 notes(s, "This is the key slide. On the main split the MLP looks better in Scenario B, but only by a few false alarms, and in "
          "Scenario A they are tied. When I repeat everything on ten new random splits, Random Forest wins eight times out of ten in "
          "both scenarios and varies less. That is a consistent tendency, but with ten splits it is not statistically conclusive, "
-         "and logistic regression does as well as Random Forest. So Random Forest is the better of the two, modestly.")
+         "and logistic regression does as well as Random Forest. On Mathematics, Random Forest, logistic regression and the rule are "
+         "competitive. So neither algorithm is universally better: the MLP wins this test split, Random Forest is the more stable.")
 
 # ---------------------------------------------------------------- 9 Explainability, ethics, limitations
 s = prs.slides.add_slide(BLANK)
@@ -379,7 +380,7 @@ bg.fore_color.rgb = NAVY
 text(s, 0.8, 0.5, 11.7, 0.8, "Conclusion and future work", size=32, color=WHITE, font=HEAD, bold=True)
 bullets(s, 0.8, 1.5, 6.2, 5.0, [
     ("RQ1: ", "AI beats chance early, but finds only about half of failing students"),
-    ("RQ2: ", "RF modestly better and more stable than MLP (8/10 splits); logistic regression ≈ RF"),
+    ("RQ2: ", "No universal winner: MLP best on the held-out split, RF more stable over 10 resplits; LR ≈ both"),
     ("RQ3: ", "past failures & school early; G2/G1 later"),
     ("RQ4: ", "human oversight, privacy and local validation are prerequisites"),
 ], size=16, color=WHITE)
@@ -398,7 +399,7 @@ for shp in s.shapes:
                 if r.font.color and r.font.color.rgb == MUTED:
                     r.font.color.rgb = RGBColor(0xC9, 0xDB, 0xEE)
 notes(s, "To conclude: AI can help flag students early, but with this kind of data it finds about half of them, and a Random Forest "
-         "is modestly but fairly consistently better than a neural network, though not better than a simple logistic regression. The practical message is to use simple, "
+         "is not universally better than a neural network or than a simple logistic regression: the winner depends on the split and the subject. The practical message is to use simple, "
          "transparent models with teachers in the loop, and to invest in better and local data. Thank you; I am happy to take questions.")
 
 OUT.parent.mkdir(parents=True, exist_ok=True)

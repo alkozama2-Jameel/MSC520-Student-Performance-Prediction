@@ -39,7 +39,7 @@ caa456a  Add README, documentation, AI disclosure and changelog for v2.0.0
 | MLP | 0.435 [0.242, 0.600] | 0.773 [0.615, 0.897] |
 | 10 re-tuned splits, mean F1: RF vs MLP | 0.497 vs 0.415 (RF ahead 8/10) | 0.735 vs 0.657 (RF ahead 8/10) |
 
-Verdict: RF modestly better and more stable than the MLP (not statistically conclusive, sign test p ≈ 0.11); logistic regression ≈ RF; with G2 a one-line rule is as good on F1.
+Verdict: no universal winner. The MLP is best on the held-out Portuguese split; RF is ahead in 8/10 re-tuned resplits and more stable (p ≈ 0.11); on Mathematics RF, LR and the rule are competitive; with G2 a one-line rule is as good on F1.
 
 ## 3. Deliverables
 

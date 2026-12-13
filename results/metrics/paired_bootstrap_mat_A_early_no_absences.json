@@ -1,0 +1,132 @@
+{
+  "Random Forest minus Neural Network (MLP)": {
+    "f1_fail": {
+      "mean_diff": 0.12275101943807935,
+      "ci_low": -0.05923482667915331,
+      "ci_high": 0.3016227416651145,
+      "share_a_better": 0.909
+    },
+    "balanced_accuracy": {
+      "mean_diff": 0.1886553783589397,
+      "ci_low": 0.046010966520039026,
+      "ci_high": 0.3352422461797461,
+      "share_a_better": 0.996
+    },
+    "roc_auc": {
+      "mean_diff": 0.2137694330717867,
+      "ci_low": 0.05171913317651769,
+      "ci_high": 0.36492660776191305,
+      "share_a_better": 0.996
+    },
+    "pr_auc": {
+      "mean_diff": 0.2520395138756653,
+      "ci_low": 0.06648765140918599,
+      "ci_high": 0.4309003360711618,
+      "share_a_better": 0.9955
+    }
+  },
+  "Random Forest minus Logistic Regression": {
+    "f1_fail": {
+      "mean_diff": -0.036766137958549494,
+      "ci_low": -0.17230367656858822,
+      "ci_high": 0.08694154312668455,
+      "share_a_better": 0.2875
+    },
+    "balanced_accuracy": {
+      "mean_diff": -0.019197955128433048,
+      "ci_low": -0.12,
+      "ci_high": 0.07291968307593313,
+      "share_a_better": 0.3515
+    },
+    "roc_auc": {
+      "mean_diff": 0.010675713685309023,
+      "ci_low": -0.08483408953418028,
+      "ci_high": 0.11399246704331444,
+      "share_a_better": 0.571
+    },
+    "pr_auc": {
+      "mean_diff": 0.019421256052158796,
+      "ci_low": -0.08552495212049484,
+      "ci_high": 0.13630201047754092,
+      "share_a_better": 0.6275
+    }
+  },
+  "Neural Network (MLP) minus Logistic Regression": {
+    "f1_fail": {
+      "mean_diff": -0.15951715739662883,
+      "ci_low": -0.30085678549093176,
+      "ci_high": -0.011157698063419472,
+      "share_a_better": 0.019
+    },
+    "balanced_accuracy": {
+      "mean_diff": -0.2078533334873727,
+      "ci_low": -0.34107402031930334,
+      "ci_high": -0.07655172413793099,
+      "share_a_better": 0.0025
+    },
+    "roc_auc": {
+      "mean_diff": -0.20309371938647766,
+      "ci_low": -0.35170068027210877,
+      "ci_high": -0.05250784074313497,
+      "share_a_better": 0.005
+    },
+    "pr_auc": {
+      "mean_diff": -0.2326182578235065,
+      "ci_low": -0.3825264241103603,
+      "ci_high": -0.0673513992567751,
+      "share_a_better": 0.005
+    }
+  },
+  "Random Forest minus Rule baseline": {
+    "f1_fail": {
+      "mean_diff": 0.04002695681728345,
+      "ci_low": -0.06958275939368369,
+      "ci_high": 0.16370577929753452,
+      "share_a_better": 0.7475
+    },
+    "balanced_accuracy": {
+      "mean_diff": 0.011750319506462109,
+      "ci_low": -0.05769230769230771,
+      "ci_high": 0.08458004926108371,
+      "share_a_better": 0.6085
+    },
+    "roc_auc": {
+      "mean_diff": 0.06306693641321764,
+      "ci_low": -0.02897003284072259,
+      "ci_high": 0.15031858766233747,
+      "share_a_better": 0.9125
+    },
+    "pr_auc": {
+      "mean_diff": 0.15709339269935235,
+      "ci_low": 0.0694865733757359,
+      "ci_high": 0.24725858314443552,
+      "share_a_better": 0.9995
+    }
+  },
+  "Neural Network (MLP) minus Rule baseline": {
+    "f1_fail": {
+      "mean_diff": -0.0827240626207959,
+      "ci_low": -0.2872169192880404,
+      "ci_high": 0.1279161677275687,
+      "share_a_better": 0.196
+    },
+    "balanced_accuracy": {
+      "mean_diff": -0.17690505885247756,
+      "ci_low": -0.32163135593220327,
+      "ci_high": -0.028617423126043814,
+      "share_a_better": 0.0065
+    },
+    "roc_auc": {
+      "mean_diff": -0.15070249665856902,
+      "ci_low": -0.3165395817417875,
+      "ci_high": 0.01994301994301995,
+      "share_a_better": 0.0465
+    },
+    "pr_auc": {
+      "mean_diff": -0.09494612117631293,
+      "ci_low": -0.2609662465215549,
+      "ci_high": 0.06565748008044563,
+      "share_a_better": 0.1265
+    }
+  }
+}

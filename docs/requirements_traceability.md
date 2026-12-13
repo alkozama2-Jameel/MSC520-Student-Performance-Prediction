@@ -29,7 +29,7 @@ Source of requirements: *MSC_520_AI_Individual_Project_Fall_2026-2.pdf* (section
 | R21 | report/ PDF; slides/ PDF or PPTX (§4) | `report/Final_Technical_Report.pdf` (+docx); `slides/Final_Presentation.pptx` (+pdf) | — | PASS |
 | R22 | LICENSE, .gitignore, declaration of external code/models/AI (§4) | MIT LICENSE, `.gitignore`, `AI_DISCLOSURE.md`, report App. C | — | PASS |
 | R23 | Progressive commits or release tag by 15 Dec (§4) | Nov 21 commit + Dec 13 commits on `development-v2`; tag `v2.0.0` prepared | Tag/merge need student approval | PENDING |
-| R24 | Report ≈10–15 pages excl. refs/appendices, required sections (§5) | 12 pages of body (pp. 2–13 of the PDF) | `pdfinfo`; section list | PASS |
+| R24 | Report ≈10–15 pages excl. refs/appendices, required sections (§5) | 13 pages of body (pp. 2–14 of the PDF; references from p. 15) | `pdfinfo`; section list | PASS |
 | R25 | 8–10 slides (§5) | 10 slides with speaker notes | `validate.py` passed | PASS |
 | R26 | Possible demo / oral defence (§5) | `docs/oral_defense_qa.md`, notebook demo | Student rehearsal | PENDING |
 | R27 | Individual work; cite all sources; disclose AI; understand work (§8) | `AI_DISCLOSURE.md` | Student must read and verify everything | PENDING |

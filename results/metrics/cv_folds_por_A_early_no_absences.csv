@@ -1,0 +1,31 @@
+model,fold,f1
+Dummy (majority),0,0.0
+Dummy (majority),1,0.0
+Dummy (majority),2,0.0
+Dummy (majority),3,0.0
+Dummy (majority),4,0.0
+Dummy (stratified),0,0.06896551724137931
+Dummy (stratified),1,0.13793103448275862
+Dummy (stratified),2,0.13793103448275862
+Dummy (stratified),3,0.06896551724137931
+Dummy (stratified),4,0.13793103448275862
+Rule baseline,0,0.5625
+Rule baseline,1,0.5625
+Rule baseline,2,0.22857142857142856
+Rule baseline,3,0.6666666666666666
+Rule baseline,4,0.5517241379310345
+Logistic Regression,0,0.45
+Logistic Regression,1,0.5128205128205128
+Logistic Regression,2,0.36
+Logistic Regression,3,0.6086956521739131
+Logistic Regression,4,0.46153846153846156
+Random Forest,0,0.5531914893617021
+Random Forest,1,0.5581395348837209
+Random Forest,2,0.43478260869565216
+Random Forest,3,0.5714285714285714
+Random Forest,4,0.55
+Neural Network (MLP),0,0.43902439024390244
+Neural Network (MLP),1,0.5142857142857142
+Neural Network (MLP),2,0.33962264150943394
+Neural Network (MLP),3,0.6086956521739131
+Neural Network (MLP),4,0.4

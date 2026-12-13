@@ -80,3 +80,5 @@ cp student-por.csv student-mat.csv ../raw/
 ## Privacy and sensitive attributes
 
 The data contain sensitive attributes of minors (sex, age, alcohol use, romantic relationships, family status, health). They are anonymised but quasi-identifying in combination (school + sex + age + address + parents' jobs). Do not attempt re-identification, do not join with other sources, and do not use the data outside research and teaching.
+
+**Published outputs.** Only aggregated results are published. Per-student test predictions (`results/metrics/test_predictions_*.csv`: row index, true label, model scores) are generated locally by `python -m src.main` but are excluded from the repository from v2.0.0 onwards, because combined with the public data they would attach model risk scores to identifiable records. They remain in the history of one earlier commit (`5fc232b`), which was not rewritten in order to preserve authentic history. Fairness and error-analysis files contain only group-level statistics.

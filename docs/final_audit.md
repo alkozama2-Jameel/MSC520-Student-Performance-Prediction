@@ -13,7 +13,7 @@ The remaining gaps are of three kinds. Some cannot be fixed by more work (modest
 | Problem formulation, novelty, literature | 15 | Report §1–3; 4 RQs; success criteria fixed in advance; 21 verified APA 7 references; literature matrix (`docs/literature_review.md`) | Novelty is methodological only, on a well-studied dataset (−1 to −2). The literature review is compact (9 empirical studies) (−0 to −1) | 12–13 | PASS |
 | Technical design, justification, implementation | 25 | 12-module package; Pipelines; class-weighted MLP wrapper; 4 baselines; 11 tests; Mermaid diagrams; justified search spaces | No nested CV (selection bias acknowledged) (−1). Single 0.5 threshold, no calibration (−1). No interactive demo/GUI (optional) (−0 to −1) | 21–23 | PASS |
 | Experimental rigor, baselines, reproducibility | 25 | Untouched test set; bootstrap and paired CIs; 10-seed re-tuned study; Mathematics replication; SHA-256-pinned data; **clean-clone re-run reproduced every metric exactly** | Small test sets give wide CIs (inherent) (−1). Repeated study used a reduced budget (−0 to −1). Official UCI checksum not yet confirmed by you (−0 to −1 until done) | 21–23 | PARTIAL → PASS after checksum |
-| Critical analysis, ethics, limitations | 15 | Honest verdicts (rule ≈ models with G2; RF only modestly ahead of MLP); error analysis; fairness slicing (sex/address/school); privacy/PDPL; context validity | Fairness analysis under-powered, no mitigation tested (−1). No cost-sensitive analysis (−0 to −1) | 13–14 | PASS |
+| Critical analysis, ethics, limitations | 15 | Honest verdicts (rule ≈ models with G2; no universal winner between RF and MLP); error analysis; fairness slicing (sex/address/school); privacy/PDPL; context validity | Fairness analysis under-powered, no mitigation tested (−1). No cost-sensitive analysis (−0 to −1) | 13–14 | PASS |
 | Report quality, referencing, presentation | 10 | 12 body pages; APA 7; numbers generated from results; 10 slides with notes | AI-drafted wording should be revised in your own voice (−0 to −1). Dense results tables (−0 to −1) | 8–9 | PASS |
 | GitHub organisation, documentation, compliance | 10 | Required folders and files present; CHANGELOG; v1 audit; progressive real-date commits | Not merged; tags v1.0.0/v2.0.0 not pushed; instructor URL not confirmed (−2 to −4 until done) | 6–9 → 9–10 after merge + tags | PENDING |
 | **Total** | **100** | | | **81–91** (≈ 86–93 once the pending items are closed) | |
@@ -60,7 +60,18 @@ Full Windows steps are in `docs/reproducibility.md`.
 2. On Windows, follow `docs/reproducibility.md`: get 11 tests passing, run `python -m src.main`, and confirm that `git diff --stat -- results/metrics` shows only timing changes.
 3. Read the full report and slides, and rewrite any sentences you cannot explain.
 4. Open at least the key papers: Cortez & Silva 2008, Breiman 2001, Grinsztajn 2022, Baker & Hawn 2022.
-5. Rehearse `docs/oral_defense_qa.md`. Be able to explain leakage, F1, the bootstrap CI, why RF is "modestly" better, and the fairness caveat.
+5. Rehearse `docs/oral_defense_qa.md`. Be able to explain leakage, F1, the bootstrap CI, why there is no universal winner, and the fairness caveat.
 6. Approve the merge, then push tags `v1.0.0` and `v2.0.0` (commands in `docs/submission_readiness.md`).
 7. Check the repository in a private browser window and send the instructor the new URL.
 8. Confirm `AI_DISCLOSURE.md` matches your own use of AI and the university's rules.
+
+## 7. Corrections after the student's independent review (13 Dec, 21:30 UTC)
+
+| Issue raised | Action | Evidence |
+|---|---|---|
+| `absences` may not be known at early prediction time | Sensitivity run of Scenario A without absences (`src/sensitivity_absences.py`), reported in report §8.5 and as a limitation | `results/metrics/*A_early_no_absences*`. RF and LR changes stay within the original CIs; the MLP on Mathematics deteriorated (ROC-AUC 0.722 → 0.503) |
+| Over-strong RF verdict | Report, slides, README and Q&A now say there is no universal winner: the MLP is best on the held-out Portuguese split, RF is more stable over resplits, and RF/LR/rule are competitive on Mathematics | Report abstract, §10, §13; slide 8 |
+| Mathematics as external validation | Checked: it is described everywhere as a replication on overlapping students, not independent validation | Report §4, README, data/README |
+| Privacy | University ID removed from README, report, slides and disclosure; per-student prediction CSVs no longer published (they stay in commit `5fc232b`, which is not rewritten) | `.gitignore`, data/README |
+| AI disclosure | Covers ChatGPT (v1.0.0, and the planning and review the student did in December) and Claude (v2.0.0). The student must confirm ChatGPT's role | AI_DISCLOSURE.md |
+| Page count | Body is 13 pages (pp. 2–14), within 10–15 | `pdfinfo`, section page check |

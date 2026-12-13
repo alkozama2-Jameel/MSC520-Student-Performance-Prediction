@@ -1,6 +1,6 @@
 # Declaration of Generative-AI Assistance and External Material
 
-**Student:** Jameel Salem Hamed Albalawi (ID 202614010)
+**Student:** Jameel Salem Hamed Albalawi
 **Course:** MSC 520 – Artificial Intelligence, Fall 2026, Fahad Bin Sultan University
 
 This declaration is required by Sections 4 and 8 of the official project specification. It describes what was actually done.
@@ -9,10 +9,10 @@ This declaration is required by Sections 4 and 8 of the official project specifi
 
 | Tool | Provider | Period | Interface |
 |---|---|---|---|
-| ChatGPT | OpenAI | up to 21 November 2026 (release v1.0.0) | As stated in the v1.0.0 README: helped draft the experimental design, source code, report and slides of v1.0.0 (now archived) |
+| ChatGPT | OpenAI | Nov 2026 (v1.0.0) and Dec 2026 (v2 review) | v1.0.0: helped draft the experimental design, source code, report and slides (as stated in the v1.0.0 README). December 2026: used by the student for planning (drafting requirements/prompts) and for an independent review of the v2 package. **The student must confirm and, if needed, correct this description of ChatGPT's role.** |
 | Claude (Opus 5.5 model) via Claude Code projects | Anthropic | 13–15 December 2026 (v2.0.0) | Chat-based coding assistant that could execute code in a cloud container |
 
-## 2. What the AI assistant did for v2.0.0
+## 2. What Claude did for v2.0.0
 
 | Activity | AI contribution | Student responsibility |
 |---|---|---|
@@ -26,9 +26,9 @@ This declaration is required by Sections 4 and 8 of the official project specifi
 | Visualisation | Wrote the plotting code | — |
 | Documentation & writing | Drafted README, docs, technical report and slides | Must revise wording, verify claims and take ownership of the final text |
 | Language editing | English academic style | — |
-| Academic review | Critical self-review against the rubric | — |
+| Academic review | Critical self-review against the rubric; implemented the corrections raised in the student's independent review (absences sensitivity run, verdict wording, privacy) | Student decided which corrections to request |
 
-No AI-generated data, results, references or GitHub history were fabricated. Where a check could not be completed by the assistant (e.g. downloading directly from the UCI server, which was blocked in the AI's environment), this is stated explicitly in the relevant document.
+Planning decisions (dataset choice, scenarios, repository policy, approval gates) were made by the student; Claude proposed options and the student chose. No AI-generated data, results, references or GitHub history were fabricated. Where a check could not be completed by the assistant (e.g. downloading directly from the UCI server, which was blocked in the AI's environment), this is stated explicitly in the relevant document.
 
 ## 3. External code, libraries, data and models
 

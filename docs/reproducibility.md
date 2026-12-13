@@ -86,7 +86,7 @@ All settings live in `config/experiment_config.json`: target threshold (10), sce
 | `results/metrics/data_profile.json` | dataset statistics and por/mat overlap |
 | `results/metrics/all_test_metrics.csv` | every model × dataset × scenario, all metrics, CIs, best hyperparameters, timings |
 | `results/metrics/cv_folds_*.csv` | per-fold CV F1 of selected configurations |
-| `results/metrics/test_predictions_*.csv` | per-student test predictions and scores |
+| `results/metrics/test_predictions_*.csv` | per-student test predictions (generated locally, not published – privacy) |
 | `results/metrics/paired_bootstrap_*.json` | paired differences between models |
 | `results/metrics/permutation_importance_*.csv`, `rf_mdi_importance_*.csv`, `importance_agreement_*.json` | explainability |
 | `results/metrics/fairness_*.csv` | subgroup recall/FPR with Wilson CIs |

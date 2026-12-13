@@ -11,3 +11,5 @@ data/student.zip
 ~$*
 data/download/
 data/raw/*.csv
+# per-student predictions are generated locally but not published (privacy)
+results/metrics/test_predictions_*.csv
